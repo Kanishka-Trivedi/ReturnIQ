@@ -1,0 +1,202 @@
+{
+  "returns": [
+    {
+      "id": "RET-C6W115",
+      "return_id": "RET-C6W115",
+      "order_id": "ORD-10234",
+      "customer_email": "sarah@example.com",
+      "product_name": "Premium Leather Jacket",
+      "product_price": 18999,
+      "product_image": "uploaded",
+      "return_reason": "ccc",
+      "return_reason_category": "changed_mind",
+      "brand_id": "brand-urbanstyle",
+      "fraud_score": 51,
+      "fraud_level": "Medium",
+      "recommended_action": "Suggest Exchange",
+      "confidence": 90,
+      "ai_reasoning": "═══ AI FRAUD INTELLIGENCE REPORT ═══\n\nRISK FACTOR BREAKDOWN:\n  (OK) Normal return history — 1 past return(s) [+3]\n  (!) Mildly negative tone (WARN: suspiciously brief reason) [+4]\n  (OK) Image condition \"correct condition\" matches stated reason [-5]\n  (OK) Image AI: Product appears to be in original, unused condition [0]\n  (OK) Video evidence provided — verified interactivity [-10]\n  (!) Premium item (₹18999) — high refund exposure [+18]\n  (OK) Normal return window — 15 days after delivery [-2]\n\nSENTIMENT ANALYSIS: Neutral (score: -0.20)\nIMAGE CLASSIFICATION: CORRECT CONDITION (VIDEO VERIFIED)\nRETURN HISTORY: 1 previous returns by this customer\n\nEXCHANGE RECOMMENDATION:\n   Product Swap: Suede Bomber Jacket\n   Offer a similar alternative product. Keeps the customer engaged and prevents full refund loss.\n   Estimated savings: ₹13299\n\n──────────────────────────────────────\nVERDICT: SUGGEST EXCHANGE | Risk: Medium (51/100) | Confidence: 90%\nPotential refund loss prevented: ₹13299",
+      "damage_classification": "correct_condition",
+      "sentiment_score": -0.2,
+      "reason_image_mismatch": false,
+      "past_return_count": 1,
+      "exchange_suggestion": {
+        "type": "product_swap",
+        "title": "Product Swap: Suede Bomber Jacket",
+        "description": "Offer a similar alternative product. Keeps the customer engaged and prevents full refund loss.",
+        "savings": 13299
+      },
+      "refund_loss_prevented": 13299,
+      "risk_factors": [
+        {
+          "category": "frequency",
+          "label": "Normal return history — 1 past return(s)",
+          "score": 3,
+          "severity": "low",
+          "icon": "low-freq"
+        },
+        {
+          "category": "sentiment",
+          "label": "Mildly negative tone (WARN: suspiciously brief reason)",
+          "score": 4,
+          "severity": "medium",
+          "icon": "neutral"
+        },
+        {
+          "category": "image",
+          "label": "Image condition \"correct condition\" matches stated reason",
+          "score": -5,
+          "severity": "low",
+          "icon": "match"
+        },
+        {
+          "category": "image",
+          "label": "Image AI: Product appears to be in original, unused condition",
+          "score": 0,
+          "severity": "low",
+          "icon": "good-condition"
+        },
+        {
+          "category": "image",
+          "label": "Video evidence provided — verified interactivity",
+          "score": -10,
+          "severity": "low",
+          "icon": "match"
+        },
+        {
+          "category": "value",
+          "label": "Premium item (₹18999) — high refund exposure",
+          "score": 18,
+          "severity": "high",
+          "icon": "high-value"
+        },
+        {
+          "category": "timing",
+          "label": "Normal return window — 15 days after delivery",
+          "score": -2,
+          "severity": "low",
+          "icon": "normal"
+        }
+      ],
+      "status": "pending",
+      "seller_status": "initiated",
+      "refund_status": "pending",
+      "trust_score": 49,
+      "created_at": "2026-02-15T02:34:14.822Z",
+      "updated_at": "2026-02-15T02:34:14.822Z"
+    }
+  ],
+  "dropoffs": [
+    {
+      "id": "KD-MLN4VWR9",
+      "return_id": "RET-QTIQIR",
+      "kirana_id": "KS-001",
+      "kirana_name": "Sharma General Store",
+      "qr_code": "",
+      "status": "decided",
+      "ai_decision": "Exchange",
+      "ai_confidence": 87,
+      "refund_saved": 3199,
+      "swap_available": true,
+      "swap_product": "Product (replacement)",
+      "product_name": "Product",
+      "product_price": 3999,
+      "commission_earned": 60,
+      "created_at": "2026-02-15T02:36:08.469Z",
+      "dropped_at": "2026-02-15T02:36:08.469Z",
+      "decided_at": "2026-02-15T02:36:08.469Z"
+    },
+    {
+      "id": "KD-MLN4VENR",
+      "return_id": "RET-CGZXP9",
+      "kirana_id": "KS-001",
+      "kirana_name": "Sharma General Store",
+      "qr_code": "",
+      "status": "decided",
+      "ai_decision": "Exchange",
+      "ai_confidence": 87,
+      "refund_saved": 3199,
+      "swap_available": true,
+      "swap_product": "Product (replacement)",
+      "product_name": "Product",
+      "product_price": 3999,
+      "commission_earned": 60,
+      "created_at": "2026-02-15T02:35:45.015Z",
+      "dropped_at": "2026-02-15T02:35:45.015Z",
+      "decided_at": "2026-02-15T02:35:45.015Z"
+    }
+  ],
+  "events": [
+    {
+      "type": "return_created",
+      "return_id": "RET-C6W115",
+      "source": "returniq",
+      "data": {
+        "product_name": "Premium Leather Jacket",
+        "product_price": 18999,
+        "customer_email": "sarah@example.com",
+        "recommended_action": "Suggest Exchange",
+        "fraud_level": "Medium"
+      },
+      "id": "EVT-1771122854826-fper",
+      "timestamp": "2026-02-15T02:34:14.826Z"
+    },
+    {
+      "type": "dropoff_scanned",
+      "return_id": "RET-CGZXP9",
+      "source": "dropoff_store",
+      "data": {
+        "dropoff_id": "KD-MLN4VENR",
+        "kirana_id": "KS-001",
+        "ai_decision": "Exchange",
+        "condition": "Good",
+        "confidence": 87,
+        "refund_saved": 3199,
+        "product_name": "Product",
+        "commission": 60
+      },
+      "id": "EVT-1771122945019-jwfo",
+      "timestamp": "2026-02-15T02:35:45.019Z"
+    },
+    {
+      "type": "exchange_requested",
+      "return_id": "RET-CGZXP9",
+      "source": "dropoff_store",
+      "data": {
+        "product_name": "Product",
+        "swap_product": "Product (replacement)"
+      },
+      "id": "EVT-1771122945021-g62r",
+      "timestamp": "2026-02-15T02:35:45.021Z"
+    },
+    {
+      "type": "dropoff_scanned",
+      "return_id": "RET-QTIQIR",
+      "source": "dropoff_store",
+      "data": {
+        "dropoff_id": "KD-MLN4VWR9",
+        "kirana_id": "KS-001",
+        "ai_decision": "Exchange",
+        "condition": "Good",
+        "confidence": 87,
+        "refund_saved": 3199,
+        "product_name": "Product",
+        "commission": 60
+      },
+      "id": "EVT-1771122968473-80cs",
+      "timestamp": "2026-02-15T02:36:08.473Z"
+    },
+    {
+      "type": "exchange_requested",
+      "return_id": "RET-QTIQIR",
+      "source": "dropoff_store",
+      "data": {
+        "product_name": "Product",
+        "swap_product": "Product (replacement)"
+      },
+      "id": "EVT-1771122968474-ooym",
+      "timestamp": "2026-02-15T02:36:08.474Z"
+    }
+  ],
+  "lastUpdated": "2026-02-15T02:36:08.474Z"
+}

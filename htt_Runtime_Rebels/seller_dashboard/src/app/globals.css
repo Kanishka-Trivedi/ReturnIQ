@@ -1,0 +1,16 @@
+@import "tailwindcss";
+
+/* Minimal globals for theme support */
+:root {
+    --primary: #3b82f6;
+    --gray-50: #0b0f19;
+    --gray-100: #111827;
+    --gray-200: #1f2937;
+    --gray-300: #374151;
+    --gray-400: #4b5563;
+    --gray-500: #6b7280;
+    --gray-600: #9ca3af;
+    --gray-700: #d1d5db;
+    --gray-800: #e5e7eb;
+    --gray-900: #f3f4f6;
+}

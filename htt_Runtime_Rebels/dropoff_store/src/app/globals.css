@@ -1,0 +1,237 @@
+﻿@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+@import "tailwindcss";
+
+:root {
+  --primary: #4f46e5;
+  --primary-hover: #4338ca;
+  --primary-light: #eef2ff;
+  --success: #059669;
+  --success-light: #ecfdf5;
+  --danger: #dc2626;
+  --danger-light: #fef2f2;
+  --warning: #d97706;
+  --warning-light: #fffbeb;
+  --gray-50: #f9fafb;
+  --gray-100: #f3f4f6;
+  --gray-200: #e5e7eb;
+  --gray-300: #d1d5db;
+  --gray-400: #9ca3af;
+  --gray-500: #6b7280;
+  --gray-600: #4b5563;
+  --gray-700: #374151;
+  --gray-800: #1f2937;
+  --gray-900: #111827;
+  --radius: 12px;
+  --radius-sm: 8px;
+  --radius-lg: 16px;
+  --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+  --shadow: 0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1);
+  --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+  --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+  --shadow-xl: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
+}
+
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  background: var(--gray-50);
+  color: var(--gray-900);
+  line-height: 1.6;
+  min-height: 100vh;
+}
+
+body.returniq-skin {
+  background: var(--gray-50);
+  color: var(--gray-900);
+}
+
+body.returniq-skin * {
+  color: inherit !important;
+}
+
+body.returniq-skin .returniq-theme {
+  background: radial-gradient(120% 70% at 20% 20%, rgba(99,102,241,0.12), transparent 45%),
+              radial-gradient(110% 60% at 80% 0%, rgba(14,165,233,0.12), transparent 50%),
+              linear-gradient(180deg, #ffffff 0%, #f9fafb 55%, #eef2ff 100%) !important;
+  color: var(--gray-900) !important;
+  position: relative;
+}
+
+body.returniq-skin .returniq-theme * {
+  color: inherit !important;
+}
+
+body.returniq-skin .returniq-theme [style*="background"] {
+  background: linear-gradient(135deg, #ffffff 0%, #f8faff 65%, #eef2ff 100%) !important;
+  border-color: #e0e7ff !important;
+  box-shadow: var(--shadow-md) !important;
+  color: var(--gray-900) !important;
+}
+
+body.returniq-skin .returniq-theme [style*="linear-gradient"] {
+  background: linear-gradient(135deg, #ffffff 0%, #f8faff 60%, #eef2ff 100%) !important;
+  box-shadow: var(--shadow-md) !important;
+}
+
+body.returniq-skin .returniq-theme [style*="rgba(5,5,8"] {
+  background: rgba(255,255,255,0.9) !important;
+  border-color: var(--gray-200) !important;
+  box-shadow: var(--shadow) !important;
+}
+
+body.returniq-skin .returniq-theme [style*="#0a0a10"],
+body.returniq-skin .returniq-theme [style*="#0a0a14"],
+body.returniq-skin .returniq-theme [style*="#0c0c14"],
+body.returniq-skin .returniq-theme [style*="#0c0c1a"],
+body.returniq-skin .returniq-theme [style*="#0e0e16"],
+body.returniq-skin .returniq-theme [style*="#111118"],
+body.returniq-skin .returniq-theme [style*="#10101a"],
+body.returniq-skin .returniq-theme [style*="#111116"],
+body.returniq-skin .returniq-theme [style*="#18181b"] {
+  background: #ffffff !important;
+  border-color: var(--gray-200) !important;
+  box-shadow: var(--shadow-md) !important;
+}
+
+body.returniq-skin .returniq-theme [style*="#1e1e28"],
+body.returniq-skin .returniq-theme [style*="#252540"],
+body.returniq-skin .returniq-theme [style*="#252530"],
+body.returniq-skin .returniq-theme [style*="#1a1a22"],
+body.returniq-skin .returniq-theme [style*="#1e1e28"] {
+  border-color: #e0e7ff !important;
+  box-shadow: var(--shadow-md) !important;
+}
+
+body.returniq-skin .returniq-theme [style*="#f4f4f5"],
+body.returniq-skin .returniq-theme [style*="#e4e4e7"],
+body.returniq-skin .returniq-theme [style*="#d4d4d8"] {
+  color: var(--gray-900) !important;
+}
+
+body.returniq-skin .returniq-theme [style*="#71717a"],
+body.returniq-skin .returniq-theme [style*="#52525b"],
+body.returniq-skin .returniq-theme [style*="#3f3f46"],
+body.returniq-skin .returniq-theme [style*="#a5b4fc"] {
+  color: var(--gray-600) !important;
+}
+
+body.returniq-skin .returniq-theme [style*="#09090b"] {
+  color: var(--gray-900) !important;
+}
+
+body.returniq-skin .returniq-shell[style*="sticky"] {
+  background: rgba(255,255,255,0.92) !important;
+  border-color: #e0e7ff !important;
+  box-shadow: var(--shadow) !important;
+  backdrop-filter: blur(14px);
+}
+
+body.returniq-skin .returniq-shell button {
+  background: #ffffff !important;
+  color: var(--gray-700) !important;
+  border-color: #e0e7ff !important;
+  box-shadow: var(--shadow-sm) !important;
+}
+
+body.returniq-skin .returniq-shell button:hover {
+  color: var(--gray-900) !important;
+  box-shadow: var(--shadow-md) !important;
+}
+
+body.returniq-skin [style*="#050508"],
+body.returniq-skin [style*="#0a0a12"],
+body.returniq-skin [style*="#0d0821"] {
+  background: linear-gradient(180deg, #ffffff 0%, #f9fafb 50%, #eef2ff 100%) !important;
+}
+
+body.returniq-skin [style*="#111118"],
+body.returniq-skin [style*="#0e0e16"],
+body.returniq-skin [style*="#18181b"],
+body.returniq-skin [style*="#111116"] {
+  background: #ffffff !important;
+  border-color: var(--gray-200) !important;
+}
+
+body.returniq-skin [style*="#252530"],
+body.returniq-skin [style*="#27272a"] {
+  border-color: var(--gray-200) !important;
+}
+
+::selection {
+  background: rgba(79, 70, 229, 0.2);
+  color: var(--primary);
+}
+
+::-webkit-scrollbar {
+  width: 5px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #333;
+  border-radius: 99px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #555;
+}
+
+@keyframes float {
+
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -200% center;
+  }
+
+  100% {
+    background-position: 200% center;
+  }
+}
+
+@keyframes pulse-ring {
+  0% {
+    transform: scale(0.9);
+    opacity: 1;
+  }
+
+  100% {
+    transform: scale(1.6);
+    opacity: 0;
+  }
+}
+
+@keyframes scan-line {
+  0% {
+    top: 0%;
+  }
+
+  100% {
+    top: 100%;
+  }
+}

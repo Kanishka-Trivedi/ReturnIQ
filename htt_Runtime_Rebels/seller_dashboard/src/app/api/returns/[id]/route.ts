@@ -13,15 +13,16 @@ let returnsStore = [...mockReturns];
 // GET /api/returns/[id] - Get single return
 export async function GET(
   request: NextRequest,
-  { params }: { params: { id: string } }
+  { params }: { params: Promise<{ id: string }> }
 ) {
+  const { id } = await params;
   // Check local mock store first, then shared store
-  let returnItem = returnsStore.find(r => r.return_id === params.id);
+  let returnItem = returnsStore.find(r => r.return_id === id);
   
   if (!returnItem) {
     // Try shared store
     try {
-      const shared = await getReturnById(params.id);
+      const shared = await getReturnById(id);
       if (shared) {
         returnItem = {
           return_id: shared.id || shared.return_id,
@@ -74,13 +75,14 @@ export async function GET(
 // This is the central endpoint used by both seller_dashboard and dropoff_store
 export async function PATCH(
   request: NextRequest,
-  { params }: { params: { id: string } }
+  { params }: { params: Promise<{ id: string }> }
 ) {
+  const { id } = await params;
   try {
     const body = await request.json();
     const { status, changed_by, metadata } = body;
     
-    const returnIndex = returnsStore.findIndex(r => r.return_id === params.id);
+    const returnIndex = returnsStore.findIndex(r => r.return_id === id);
     
     let previousStatus = 'initiated';
     const now = new Date().toISOString();
@@ -147,11 +149,11 @@ export async function PATCH(
         if (sharedUpdates[key] === undefined) delete sharedUpdates[key];
       });
 
-      await updateReturn(params.id, sharedUpdates);
+      await updateReturn(id, sharedUpdates);
 
       await addEvent({
         type: 'seller_action',
-        return_id: params.id,
+        return_id: id,
         source: 'seller_dashboard',
         data: {
           action: metadata?.action || status,
@@ -164,11 +166,11 @@ export async function PATCH(
       console.error('[Returns API] Failed to sync to shared store:', e);
     }
     
-    const updatedReturn = returnIndex >= 0 ? returnsStore[returnIndex] : { return_id: params.id, status };
+    const updatedReturn = returnIndex >= 0 ? returnsStore[returnIndex] : { return_id: id, status };
     
     // Emit event for real-time sync within this app
     const event: StatusChangeEvent = {
-      return_id: params.id,
+      return_id: id,
       previous_status: previousStatus as any,
       new_status: status,
       changed_by: changed_by || 'seller',
@@ -190,13 +192,14 @@ export async function PATCH(
 // PUT /api/returns/[id] - Update seller notes
 export async function PUT(
   request: NextRequest,
-  { params }: { params: { id: string } }
+  { params }: { params: Promise<{ id: string }> }
 ) {
+  const { id } = await params;
   try {
     const body = await request.json();
     const { seller_notes } = body;
     
-    const returnIndex = returnsStore.findIndex(r => r.return_id === params.id);
+    const returnIndex = returnsStore.findIndex(r => r.return_id === id);
     
     if (returnIndex >= 0) {
       returnsStore[returnIndex] = {
@@ -210,12 +213,12 @@ export async function PUT(
 
     // Try updating in shared store
     try {
-      await updateReturn(params.id, { seller_notes });
+      await updateReturn(id, { seller_notes });
     } catch (e) {
       console.error('[Returns API] Failed to update notes in shared store:', e);
     }
     
-    return NextResponse.json({ return_id: params.id, seller_notes });
+    return NextResponse.json({ return_id: id, seller_notes });
   } catch (error) {
     return NextResponse.json(
       { error: 'Failed to update notes' },

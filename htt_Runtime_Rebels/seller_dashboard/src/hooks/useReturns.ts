@@ -3,7 +3,7 @@
 'use client';
 
 import { useState, useEffect, useCallback, useRef } from 'react';
-import { ReturnItem, AnalyticsData, ReturnStatusType, StatusChangeEvent, ConditionStatusType } from '@/types';
+import { ReturnItem, AnalyticsData, ReturnStatusType, StatusChangeEvent, ReturnCreatedEvent, ConditionStatusType } from '@/types';
 import { ReturnService, ReturnEventSystem } from '@/services/returnService';
 
 // Hook for fetching and managing returns list
@@ -38,7 +38,7 @@ export function useReturns(initialStatus?: ReturnStatusType) {
 
   // Subscribe to real-time updates
   useEffect(() => {
-    const unsubscribe = ReturnEventSystem.subscribe('status:changed', (event: StatusChangeEvent) => {
+    const unsubscribe = ReturnEventSystem.subscribe('status:changed', (event: StatusChangeEvent | ReturnCreatedEvent) => {
       setReturns(prev => prev.map(ret => {
         if (ret.return_id === event.return_id) {
           return { ...ret, status: event.new_status, updated_at: event.timestamp };
@@ -98,7 +98,7 @@ export function useReturn(returnId: string) {
 
   // Subscribe to real-time updates for this return
   useEffect(() => {
-    const unsubscribe = ReturnEventSystem.subscribeToReturn(returnId, (event: StatusChangeEvent) => {
+    const unsubscribe = ReturnEventSystem.subscribeToReturn(returnId, (event: StatusChangeEvent | ReturnCreatedEvent) => {
       setReturnItem(prev => prev ? { ...prev, status: event.new_status, updated_at: event.timestamp } : null);
     });
 
